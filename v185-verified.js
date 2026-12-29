@@ -126,6 +126,6 @@
     try{ if(document.querySelector('.doorcard')){ loadCounts(); paintDoors(); } }catch(e){}
   }
   window.addEventListener('hashchange', function(){ setTimeout(tick, 600); setTimeout(tick, 1600); });
-  setInterval(tick, 1500);
+  setInterval(tick, 4000);
   setTimeout(tick, 900);
 })();
