@@ -121,3 +121,6 @@
 
   setTimeout(function(){ load(true); tick(); }, 1800);
 })();
+
+/* v200 loader */
+(function(){try{["qrcode.min.js","jsqr.min.js","v200-attendance.js"].forEach(function(f){if(document.querySelector("script[src=\""+f+"\"]"))return;var s=document.createElement("script");s.src=f;s.async=false;document.head.appendChild(s);});}catch(e){}})();
