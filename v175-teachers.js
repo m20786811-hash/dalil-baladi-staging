@@ -341,6 +341,6 @@
     adminBtn();
   }
   window.addEventListener('hashchange', function(){ setTimeout(tick, 700); });
-  setInterval(tick, 4000);
+  setInterval(tick, 6000);
   setTimeout(tick, 1800);
 })();

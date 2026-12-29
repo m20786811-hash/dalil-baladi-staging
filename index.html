@@ -482,7 +482,7 @@ h1,h2,h3,h4,p{margin:0}
 .mg-photobtns .btn{flex:0 0 auto;padding:11px 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 
 </style>
-<script>window.__BUILD='v197-b174c297a048';</script>
+<script>window.__BUILD='stg2-7a1694bb6517';</script>
 <script>
 /* v85: رسالة الحفظ — بتقول إيه اللي ناقص بالظبط، وبتميّز بين «اتحفظ» و«متحفظش» */
 window.SAVE_TXT = (function(){
@@ -1488,7 +1488,7 @@ _rvB();var l=document.getElementById("rvOk");l&&l.addEventListener("click",funct
       loadReq();
     }
   }
-  setInterval(ensureAdminBlock,1500);
+  setInterval(ensureAdminBlock,5000);
   window.TCHADD={open:openAdd,reload:loadReq};
 })();
 </script>
@@ -1709,9 +1709,9 @@ _rvB();var l=document.getElementById("rvOk");l&&l.addEventListener("click",funct
     box.parentNode.insertBefore(d,box.nextSibling);
     loadPend();
   }
-  setInterval(adminBlock,1600);
+  setInterval(adminBlock,5000);
   window.addEventListener('hashchange',function(){setTimeout(function(){inject(false)},900)});
-  setInterval(tick,1800);
+  setInterval(tick,5000);
   setTimeout(function(){inject(false)},1500);
 })();
 </script>
@@ -1751,7 +1751,7 @@ _rvB();var l=document.getElementById("rvOk");l&&l.addEventListener("click",funct
   }
   function tick(){ if(!document.getElementById('brSec')) render(); }
   window.addEventListener('hashchange',function(){setTimeout(render,1200)});
-  setInterval(tick,2000);
+  setInterval(tick,5000);
   setTimeout(render,2200);
 })();
 </script>

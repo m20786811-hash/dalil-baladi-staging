@@ -161,6 +161,6 @@
     else { var o=document.getElementById('tSec4'); if(o) o.remove(); lastKey=''; }
   }
   window.addEventListener('hashchange', function(){ lastKey=''; setTimeout(tick, 1100); });
-  setInterval(tick, 4000);
+  setInterval(tick, 6000);
   setTimeout(tick, 2600);
 })();

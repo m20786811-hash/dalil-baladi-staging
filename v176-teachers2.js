@@ -154,6 +154,6 @@
     else if(tid()) paintStudent();
   }
   window.addEventListener('hashchange', function(){ setTimeout(tick, 900); });
-  setInterval(tick, 3000);
+  setInterval(tick, 6000);
   setTimeout(tick, 2200);
 })();

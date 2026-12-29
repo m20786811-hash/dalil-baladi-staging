@@ -322,6 +322,6 @@
     if(tid()) paintPublic();
   }
   window.addEventListener('hashchange', function(){ lastKey=''; pubKey=''; pubRows=null; setTimeout(tick, 1200); });
-  setInterval(tick, 5000);
+  setInterval(tick, 8000);
   setTimeout(tick, 3000);
 })();
