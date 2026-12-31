@@ -8,7 +8,7 @@
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function dstr(iso){ try{ var d=new Date(iso); return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'}); }catch(e){ return ''; } }
 
-  var AREA_SEL = 'button.chip[data-area],button.chip[data-parea],button.chip[data-tarea],button.chip[data-svcarea],button.chip[data-occarea]';
+  var AREA_SEL = 'button.chip[data-area],button.chip[data-parea],button.chip[data-tarea],button.chip[data-svcarea],button.chip[data-occarea],button.chip[data-city]';
 
   function load(){
     var c = sb(); if(!c) return;
@@ -42,6 +42,12 @@
       b.type = 'button'; b.className = 'chip'; b.setAttribute('data-newarea','1');
       b.style.borderStyle = 'dashed';
       b.textContent = '➕ مكان جديد';
+      try{
+        row.style.flexWrap = 'wrap';
+        row.style.overflowX = 'visible';
+        row.style.rowGap = '8px';
+        row.style.paddingBottom = '4px';
+      }catch(e){}
       row.appendChild(b);
     }
   }
