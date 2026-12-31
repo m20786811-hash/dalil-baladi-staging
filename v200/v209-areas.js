@@ -65,6 +65,22 @@
     }catch(e){}
   }
 
+  /* v226: حارس لشاشة «موافقة الإعلانات» — لو السيرفر ماردش، تظهر رسالة بدل ما تفضل «بنجيب…» للأبد */
+  var adsWatch = 0;
+  function adsWatchdog(){
+    try{
+      if((location.hash||'').indexOf('#/admin/ads')!==0){ adsWatch=0; return; }
+      var l=document.getElementById('admList'); if(!l){ adsWatch=0; return; }
+      var txt=l.innerText||'';
+      if(txt.indexOf('بنجيب الإعلانات')<0){ adsWatch=0; return; }
+      if(!adsWatch){ adsWatch=Date.now(); return; }
+      if(Date.now()-adsWatch > 12000){
+        l.innerHTML='<div class="mg-note warn">السيرفر ماردش على طلب الإعلانات — اضغط «تحديث» أو جرّب تاني بعد شوية.</div>';
+        adsWatch=0;
+      }
+    }catch(e){}
+  }
+
   function overlay(html){
     var o = document.createElement('div'); o.id = 'areaModal';
     o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
@@ -145,7 +161,7 @@
     }
   }, true);
 
-  function tick(){ paint(); adminCard(); heroStats(); }
+  function tick(){ paint(); adminCard(); heroStats(); adsWatchdog(); }
   function soft(){ paint(); setTimeout(paint,400); setTimeout(paint,1200); setTimeout(paint,3000); }
 
   function boot(){
