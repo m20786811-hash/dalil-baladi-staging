@@ -8,7 +8,7 @@
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function dstr(iso){ try{ var d=new Date(iso); return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'}); }catch(e){ return ''; } }
 
-  var AREA_SEL = 'button.chip[data-area],button.chip[data-parea],button.chip[data-tarea],button.chip[data-svcarea]';
+  var AREA_SEL = 'button.chip[data-area],button.chip[data-parea],button.chip[data-tarea],button.chip[data-svcarea],button.chip[data-occarea]';
 
   function load(){
     var c = sb(); if(!c) return;
