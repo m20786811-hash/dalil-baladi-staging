@@ -52,6 +52,19 @@
     }
   }
 
+  /* v224: عدادات الهيدر في الأبواب اللي ملهاش عداداتها — نعرض عدد المناطق بس بدل أرقام الدكاترة/الصيدليات */
+  function heroStats(){
+    try{
+      var hero=document.querySelector('header.hero[data-door]'); if(!hero) return;
+      var door=hero.getAttribute('data-door')||'';
+      if(['ads','jobs','occ','favs','reqs'].indexOf(door)<0) return;
+      var st=hero.querySelector('.stats'); if(!st) return;
+      var n=(window.CITY_LIST||[]).length||3;
+      var want='<span class="stat"><b>'+n+'</b> مناطق</span>';
+      if(st.innerHTML!==want) st.innerHTML=want;
+    }catch(e){}
+  }
+
   function overlay(html){
     var o = document.createElement('div'); o.id = 'areaModal';
     o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
@@ -132,7 +145,7 @@
     }
   }, true);
 
-  function tick(){ paint(); adminCard(); }
+  function tick(){ paint(); adminCard(); heroStats(); }
   function soft(){ paint(); setTimeout(paint,400); setTimeout(paint,1200); setTimeout(paint,3000); }
 
   function boot(){
@@ -142,7 +155,7 @@
       mo.observe(document.body, { childList:true, subtree:true });
     }catch(e){}
     window.addEventListener('hashchange', function(){ setTimeout(soft, 250); });
-    setInterval(function(){ paint(); adminCard(); if(Date.now()-lastLoad > 120000) load(); }, 4000);
+    setInterval(function(){ paint(); adminCard(); heroStats(); if(Date.now()-lastLoad > 120000) load(); }, 4000);
     setTimeout(function(){ paint(); adminCard(); }, 1500);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
