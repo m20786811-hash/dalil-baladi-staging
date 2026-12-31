@@ -21,8 +21,8 @@
     var wrap = document.createElement('div'); wrap.className='mg-wrap'; wrap.id='selfSignWrap210';
     wrap.innerHTML = '<div class="mg-act"><a class="btn btn-p" href="#/add" id="selfSign210">'+hit.label+'</a></div>'+
       '<div class="mg-fine" style="text-align:center;margin-top:4px">'+hit.fine+'</div>';
-    var tb = app.querySelector('.tabbar');
-    if(tb) app.insertBefore(wrap, tb); else app.appendChild(wrap);
+    var first = app.firstElementChild;
+    if(first && first.nextSibling) app.insertBefore(wrap, first.nextSibling); else if(first) app.appendChild(wrap); else app.appendChild(wrap);
   }
   document.addEventListener('click', function(e){
     var t = e.target && e.target.closest ? e.target.closest('#selfSign210') : null;
