@@ -126,8 +126,8 @@
     }
   }, true);
 
-  var tmr = null;
-  function tick(){ clearTimeout(tmr); tmr = setTimeout(function(){ paint(); adminCard(); }, 120); }
+  function tick(){ paint(); adminCard(); }
+  function soft(){ paint(); setTimeout(paint,400); setTimeout(paint,1200); setTimeout(paint,3000); }
 
   function boot(){
     load();
@@ -135,8 +135,8 @@
       var mo = new MutationObserver(tick);
       mo.observe(document.body, { childList:true, subtree:true });
     }catch(e){}
-    window.addEventListener('hashchange', function(){ setTimeout(function(){ paint(); adminCard(); }, 500); });
-    setInterval(function(){ paint(); adminCard(); if(Date.now()-lastLoad > 120000) load(); }, 8000);
+    window.addEventListener('hashchange', function(){ setTimeout(soft, 250); });
+    setInterval(function(){ paint(); adminCard(); if(Date.now()-lastLoad > 120000) load(); }, 4000);
     setTimeout(function(){ paint(); adminCard(); }, 1500);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
