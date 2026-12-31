@@ -55,11 +55,12 @@
   /* v224: عدادات الهيدر في الأبواب اللي ملهاش عداداتها — نعرض عدد المناطق بس بدل أرقام الدكاترة/الصيدليات */
   function heroStats(){
     try{
-      var hero=document.querySelector('header.hero[data-door]'); if(!hero) return;
+      var hero=document.querySelector('header.hero[data-door]')||document.querySelector('header.hero')||document.querySelector('header');
+      if(!hero) return;
       var door=hero.getAttribute('data-door')||'';
       if(!door){ var hh=(location.hash||''); if(hh.indexOf('#/favs')===0) door='favs'; else if(hh.indexOf('#/jobs')===0) door='jobs'; else if(hh.indexOf('#/reqs')===0) door='reqs'; }
       if(['ads','jobs','occ','favs','reqs'].indexOf(door)<0) return;
-      var st=hero.querySelector('.stats'); if(!st) return;
+      var st=hero.querySelector('.stats')||document.querySelector('.stats'); if(!st) return;
       var n=(window.CITY_LIST||[]).length||3;
       var want='<span class="stat"><b>'+n+'</b> مناطق</span>';
       if(st.innerHTML!==want) st.innerHTML=want;
